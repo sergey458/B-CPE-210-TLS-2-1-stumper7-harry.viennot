@@ -1,0 +1,34 @@
+/*
+** EPITECH PROJECT, 2022
+** stumper
+** File description:
+** game
+*/
+
+#include "hangman.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+int game(game_t *hangman)
+{
+    char *guessed_word = NULL;
+    char *tmp = NULL;
+    size_t buf = 32;
+    int val;
+
+    guessed_word = malloc(sizeof(char) * strlen(hangman->word));
+    if (guessed_word == NULL)
+        return 84;
+    memset(guessed_word, '*', strlen(hangman->word));
+    printf("%s\nTries: %d\n\n", guessed_word, hangman->tries);
+    do {
+        write(1, "Your letter: ", 13);
+        val = getline(&tmp, &buf, stdin);
+        check_letter(hangman, tmp, guessed_word);
+        printf("%s\nTries: %d\n\n", guessed_word, --hangman->tries);
+        if (strcmp(guessed_word, hangman->word) == 0) {
+            printf("Congratulations!\n");
+            break;
+        }
+    } while (hanman->tries > 0);
+    
