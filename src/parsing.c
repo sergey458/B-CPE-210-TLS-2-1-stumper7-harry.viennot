@@ -20,9 +20,6 @@ char *get_dictionary(/*game_t hangman,*/ int ac, char **av)
         printf("%c", dic[i]);
     printf("\n");
     words = my_str_to_word_array(dic, sep);
-    if (words[0] == NULL)
-        printf("wtf");
-    printf("#");
     for (int i = 0; words[i] != NULL; i++)
         printf("%s\n", words[i]);
 }
