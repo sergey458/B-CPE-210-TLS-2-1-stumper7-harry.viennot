@@ -20,7 +20,7 @@ OBJ	=	$(SRC:.c=.o)
 CFLAGS	=	-I ./include/
 
 $(NAME):	$(OBJ)
-			gcc $(OBJ) -o $(NAME) -g3
+			gcc $(OBJ) -o $(NAME)
 
 all:	$(NAME)
 
