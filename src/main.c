@@ -5,12 +5,16 @@
 ** main
 */
 
+#include "hangman.h"
+#include <stdlib.h>
+#include <string.h>
+
 int main(int ac, char **av)
 {
     game_t *hangman = NULL;
 
-    hangman = malloc(sizof(game_t));
-    if (hangman == NULL || parsing(hangman, av) == 84)
+    hangman = malloc(sizeof(game_t));
+    if (hangman == NULL || parsing(hangman, ac, av) == 84)
         return 84;
     game(hangman);
     return 0;

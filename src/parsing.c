@@ -5,8 +5,8 @@
 ** parsing
 */
 
-#inlcude "hangman.h"
-#include <stddef.h>
+#include "hangman.h"
+#include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -18,7 +18,7 @@ int arraylen(char **array)
     return i;
 }
 
-char *get_dictionary(char **av)
+char **get_dictionary(char **av)
 {
     char *dic = NULL;
 
@@ -46,7 +46,7 @@ int parsing(game_t *hangman, int ac, char **av)
         hangman->tries = atoi(av[2]);
     }
     words = get_dictionary(av);
-    hangman->word = get_random_from_array(words, arraylen(words);
+    hangman->word = get_random_from_array(words, arraylen(words));
     hangman->guessed_word = NULL;
     return 0;
 }

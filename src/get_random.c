@@ -8,7 +8,7 @@
 #include "hangman.h"
 #include <stdlib.h>
 
-char *get_random_from_char_array(char **array, int len)
+char *get_random_from_array(char **array, int len)
 {
     int i = 0;
     int j;
@@ -20,5 +20,5 @@ char *get_random_from_char_array(char **array, int len)
         array[i] = array[j];
         array[j] = temp;
     }
-    return array[0]
+    return array[0];
 }

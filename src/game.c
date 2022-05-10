@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 static int init_guessed_word(game_t *hangman)
 {
@@ -53,7 +54,7 @@ int game(game_t *hangman)
             printf("Congratulations!\n");
             break;
         }
-    } while (hanman->tries > 0);
+    } while (hangman->tries > 0);
     if (hangman->tries == 0)
         printf("You lost!\n");
     return 0;
