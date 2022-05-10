@@ -21,6 +21,7 @@ static int arraylen(char **array)
 static char **get_dictionnary(char **av)
 {
     char *dic = NULL;
+    char **words;
 
     dic = text_in_a_string(av[1]);
     if (dic == NULL)
@@ -31,7 +32,9 @@ static char **get_dictionnary(char **av)
         if (dic[i] < 33 && dic[i] > 126)
             return NULL;
     }
-    return my_str_to_word_array(dic, '\n');
+    words = my_str_to_word_array(dic, '\n');
+    free(dic);
+    return words;
 }
 
 int parsing(game_t *hangman, int ac, char **av)
@@ -50,6 +53,8 @@ int parsing(game_t *hangman, int ac, char **av)
     if (words == NULL)
         return 84;
     hangman->word = get_random_from_array(words, arraylen(words));
+    for (int i = 1; words[i] != NULL; i++)
+        free(words[i]);
     hangman->guessed_word = NULL;
     return 0;
 }
