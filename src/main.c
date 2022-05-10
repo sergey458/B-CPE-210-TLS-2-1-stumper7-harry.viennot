@@ -21,4 +21,3 @@ int main(int ac, char **av)
     game(hangman);
     return 0;
 }
-    

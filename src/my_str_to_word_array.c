@@ -17,7 +17,7 @@ char **string_to_arr_ext(char **array, char *str, int count, char separator)
     int x;
     int boucle;
     int j;
-    
+
     for (boucle = 0; boucle <= count; boucle++) {
         j = i;
         for (x = 0; str[j] != separator && str[j] != '\0'; j++, x++);
