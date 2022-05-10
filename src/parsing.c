@@ -4,11 +4,11 @@
 ** File description:
 ** parsing
 */
+
+#inlcude "hangman.h"
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "file_to_string.c"
-#include "my_str_to_word_array.c"
 
 int arraylen(char **array)
 {

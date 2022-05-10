@@ -5,7 +5,7 @@
 ** file to string
 */
 
-#include "game.h"
+#include "hangman.h"
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <string.h>

@@ -16,5 +16,7 @@ typedef struct game_s {
 char *text_in_a_string(char *filepath);
 int game(game_t *hangman);
 int parsing(game_t *hangman, int ac, char **av);
+int my_str_isnum(const char *str);
+char *get_random_from_array(char **array, int len);
 
 #endif
