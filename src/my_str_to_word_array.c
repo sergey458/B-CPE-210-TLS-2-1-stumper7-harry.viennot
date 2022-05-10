@@ -10,7 +10,7 @@
 #include <unistd.h>
 #include <unistd.h>
 
-static char **string_to_arr_ext(char **array, char *str, int count, char separator)
+static char **string_to_arr_ext(char **array, char *str, int count, char sep)
 {
     char *temp = NULL;
     int i = 0;
@@ -20,11 +20,11 @@ static char **string_to_arr_ext(char **array, char *str, int count, char separat
 
     for (boucle = 0; boucle <= count; boucle++, i++) {
         j = i;
-        for (x = 0; str[j] != separator && str[j] != '\0'; j++, x++);
+        for (x = 0; str[j] != sep && str[j] != '\0'; j++, x++);
         temp = malloc(sizeof(char) * (x + 1));
         if (temp == NULL)
             return NULL;
-        for (x = 0; str[i] != separator && str[i] != '\0'; i++, x++)
+        for (x = 0; str[i] != sep && str[i] != '\0'; i++, x++)
             temp[x] = str[i];
         temp[x] = '\0';
         array[boucle] = temp;
