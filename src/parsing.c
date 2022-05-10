@@ -23,13 +23,14 @@ char **get_dictionary(char **av)
     char *dic = NULL;
 
     dic = text_in_a_string(av[1]);
+    if (dic == NULL)
+        return NULL;
     for (int i = 0; dic[i] != '\0'; i++) {
         if (dic[i] == '\n')
             continue;
         if (dic[i] < 33 && dic[i] > 126)
             return NULL;
     }
-    dic[strlen(dic) - 1] = '\0';
     return my_str_to_word_array(dic, '\n');
 }
 
@@ -45,7 +46,8 @@ int parsing(game_t *hangman, int ac, char **av)
             return 84;
         hangman->tries = atoi(av[2]);
     }
-    words = get_dictionary(av);
+    if ((words = get_dictionary(av)) == NULL)
+        return 84;
     hangman->word = get_random_from_array(words, arraylen(words));
     hangman->guessed_word = NULL;
     return 0;
