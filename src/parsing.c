@@ -6,29 +6,47 @@
 */
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include "file_to_string.c"
 #include "my_str_to_word_array.c"
 
-char *get_dictionary(/*game_t hangman,*/ int ac, char **av)
+int arraylen(char **array)
+{
+    int i = 0;
+
+    for (; array[i] != NULL; i++);
+    return i;
+}
+
+char *get_dictionary(char **av)
 {
     char *dic = NULL;
-    char **words = NULL;
 
     dic = text_in_a_string(av[1]);
-    for (int i = 0; dic[i] != '0'; i++)
-        printf("%c", dic[i]);
-    printf("\n");
-    for (int i = 0; words[i] != NULL; i++)
-        printf("%s\n", words[i]);
+    for (int i = 0; dic[i] != '\0'; i++) {
+        if (dic[i] == '\n')
+            continue;
+        if (dic[i] < 33 && dic[i] > 126)
+            return NULL;
+    }
+    dic[strlen(dic) - 1] = '\0';
+    return my_str_to_word_array(dic, '\n');
 }
 
-int parsing(/*game_t *hangman,*/ int ac, char **av)
+int parsing(game_t *hangman, int ac, char **av)
 {
-    get_dictionary(/*game_t hangman,*/ iac, av)
-}
+    char **words = NULL;
 
-int main(int ac, char **av)
-{
-    parsing(/*hangman*/, ac, av);
+    if (ac > 3 && ac < 2)
+        return 84;
+    hangman->tries = 10;
+    if (ac == 3) {
+        if (my_str_isnum(av[2]) != 1)
+            return 84;
+        hangman->tries = atoi(av[2]);
+    }
+    words = get_dictionary(av);
+    hangman->word = get_random_from_array(words, arraylen(words);
+    hangman->guessed_word = NULL;
     return 0;
 }
