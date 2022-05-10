@@ -15,15 +15,16 @@ char **string_to_arr_ext(char **array, char *str, int count, char separator)
     char *temp = NULL;
     int i = 0;
     int x;
-    int j;
     int boucle;
-    for (boucle = 0; boucle <= count; boucle++) {
+    
+    for (int j, boucle = 0; boucle <= count; boucle++) {
         j = i;
         for (x = 0; str[j] != separator && str[j] != '\0'; j++, x++);
         temp = malloc(sizeof(char) * (x + 1));
-        for (x = 0; str[i] != separator && str[i] != '\0'; i++, x++) {
+        if (temp == NULL)
+            return NULL;
+        for (x = 0; str[i] != separator && str[i] != '\0'; i++, x++)
             temp[x] = str[i];
-        }
         temp[x] = '\0';
         array[boucle] = temp;
         i++;
@@ -43,6 +44,8 @@ char **my_str_to_word_array(char *str, char separator)
         }
     }
     array = malloc(sizeof(char *) * (count + 2));
+    if (array == NULL)
+        return NULL;
     array = string_to_arr_ext(array, str, count, separator);
     return array;
 }
