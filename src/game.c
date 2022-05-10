@@ -23,14 +23,17 @@ static int init_guessed_word(game_t *hangman)
 static void check_letter(game_t *hangman, char *tmp)
 {
     int i = 0;
+    int guessed_letter = 0;
 
     if (strlen(tmp) != 2 || tmp[0] < 33 && tmp[0] > 126)
         return;
     for (i = 0; hangman->word[i] != '\0'; i++) {
-        if (hangman->word[i] == tmp[0])
+        if (hangman->word[i] == tmp[0]) {
             hangman->guessed_word[i] = tmp[0];
+            guessed_letter = 1;
+        }
     }
-    if (hangman->word[i] == '\0') {
+    if (guessed_letter == 0) {
         printf("%c: is not in this word\n", tmp[0]);
         hangman->tries--;
     }
@@ -52,7 +55,7 @@ int game(game_t *hangman)
         printf("%s\nTries: %d\n\n", hangman->guessed_word, hangman->tries);
         if (strcmp(hangman->guessed_word, hangman->word) == 0) {
             printf("Congratulations!\n");
-            break;
+            return 0;
         }
     } while (hangman->tries > 0);
     if (hangman->tries == 0)

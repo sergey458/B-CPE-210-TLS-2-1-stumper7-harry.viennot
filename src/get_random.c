@@ -14,8 +14,8 @@ char *get_random_from_array(char **array, int len)
     int j;
     char *temp;
 
-    for (i = 0; i < len - 1; i++) {
-        j = i + (rand() % (len - i));
+    for (i = 0; i < len - 2; i++) {
+        j = i + (rand() % ((len - 1) - i));
         temp = array[i];
         array[i] = array[j];
         array[j] = temp;
