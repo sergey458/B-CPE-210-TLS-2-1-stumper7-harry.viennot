@@ -10,7 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int arraylen(char **array)
+static int arraylen(char **array)
 {
     int i = 0;
 
@@ -18,7 +18,7 @@ int arraylen(char **array)
     return i;
 }
 
-char **get_dictionary(char **av)
+static char **get_dictionnary(char **av)
 {
     char *dic = NULL;
 
@@ -38,7 +38,7 @@ int parsing(game_t *hangman, int ac, char **av)
 {
     char **words = NULL;
 
-    if (ac > 3 && ac < 2)
+    if (ac > 3 || ac < 2)
         return 84;
     hangman->tries = 10;
     if (ac == 3) {
@@ -46,7 +46,8 @@ int parsing(game_t *hangman, int ac, char **av)
             return 84;
         hangman->tries = atoi(av[2]);
     }
-    if ((words = get_dictionary(av)) == NULL)
+    words = get_dictionnary(av);
+    if (words == NULL)
         return 84;
     hangman->word = get_random_from_array(words, arraylen(words));
     hangman->guessed_word = NULL;
