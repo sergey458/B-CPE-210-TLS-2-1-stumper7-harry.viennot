@@ -5,7 +5,6 @@
 ** task13
 */
 
-// clang-format off
 int my_str_isnum(const char *str)
 {
     for (int i = 0; str[i] != '\0'; i++) {
