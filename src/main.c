@@ -19,5 +19,8 @@ int main(int ac, char **av)
     if (hangman == NULL || parsing(hangman, ac, av) == 84)
         return 84;
     game(hangman);
+    free(hangman->guessed_word);
+    free(hangman->word);
+    free(hangman);
     return 0;
 }
