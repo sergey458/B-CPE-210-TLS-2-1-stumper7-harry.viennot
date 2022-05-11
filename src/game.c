@@ -48,8 +48,8 @@ int game(game_t *hangman)
     if (init_guessed_word(hangman) == 84)
         return 84;
     printf("%s\nTries: %d\n\n", hangman->guessed_word, hangman->tries);
-    do {
-        write(1, "Your letter: ", 13);
+    while (hangman->tries > 0) {
+        printf("Your letter: ");
         getline(&tmp, &buf, stdin);
         check_letter(hangman, tmp);
         printf("%s\nTries: %d\n\n", hangman->guessed_word, hangman->tries);
@@ -57,7 +57,7 @@ int game(game_t *hangman)
             printf("Congratulations!\n");
             return 0;
         }
-    } while (hangman->tries > 0);
+    }
     if (hangman->tries == 0)
         printf("You lost!\n");
     return 0;
